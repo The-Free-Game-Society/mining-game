@@ -8,7 +8,7 @@ var bonus_power_generated: int
 var max_power_required: int
 
 
-func update(layout: VehicleLayout):
+func update(layout: VehicleLayout)-> void:
 	weight = layout.get_weight()
 
 	acceleration_force = 0
@@ -17,5 +17,5 @@ func update(layout: VehicleLayout):
 	bonus_power_generated = 0
 
 	max_power_required = 0
-	for part_info in layout.get_all_mounted_parts():
-		max_power_required += part_info.part.power_required
+	for part: VehicleMountedPart in layout.get_all_mounted_parts():
+		max_power_required += part.power_required
