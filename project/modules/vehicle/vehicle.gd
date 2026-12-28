@@ -3,7 +3,7 @@ extends RigidBody2D
 
 signal initialized
 
-const PART_SIZE = 64
+const PART_SIZE: int = 64
 
 @export var part_tick_interval: int = 1
 @export var rolling_friction: float = 0.2
@@ -40,25 +40,25 @@ func _physics_process(delta: float) -> void:
 
 	linear_velocity = speed * -global_transform.y
 
-	var applied_torque:= rotation_torque
+	var applied_torque: float = rotation_torque
 	if speed < -1:
 		applied_torque *= -1
 
 	angular_velocity = applied_torque / (mass * mass_impact)
 
-	for object in mounted_part_nodes:
+	for object: VehicleMountedPartNode in mounted_part_nodes:
 		object.physics_tick(self, delta)
 
 	#update_debug_window()
 
 
-func initialize(p_layout: VehicleLayout):
+func initialize(p_layout: VehicleLayout) -> void:
 	layout = p_layout.duplicate(true)
 
-	var ctr:= 0
+	var ctr: int = 0
 	for tile_pos: Vector2i in layout.frame_parts.keys():
-		var frame:= layout.get_frame_at(tile_pos)
-		var mounted_part:= layout.get_mounted_part_at(tile_pos)
+		var frame: VehicleFramePart = layout.get_frame_at(tile_pos)
+		var mounted_part: VehicleMountedPart = layout.get_mounted_part_at(tile_pos)
 		tiles[tile_pos] = Tile.new()
 
 		var part_pos: Vector2 = tile_pos * PART_SIZE
@@ -77,17 +77,17 @@ func initialize(p_layout: VehicleLayout):
 	initialized.emit()
 
 
-func add_frame_part(frame: VehicleFramePart, tile_pos: Vector2i, part_pos: Vector2):
-	var frame_sprite:= Sprite2D.new()
+func add_frame_part(frame: VehicleFramePart, tile_pos: Vector2i, part_pos: Vector2)-> void:
+	var frame_sprite: Sprite2D = Sprite2D.new()
 	frame_sprite.position = part_pos
 	frame_sprite.texture = frame.get_game_mode_texture()
 	frame_sprite.name = str(tile_pos)
 	frame_nodes.add_child(frame_sprite)
 	tiles[tile_pos].frame_node = frame_sprite
 
-	var rect_shape:= RectangleShape2D.new()
+	var rect_shape: RectangleShape2D = RectangleShape2D.new()
 	rect_shape.size = Vector2.ONE * PART_SIZE
-	var coll_shape:= CollisionShape2D.new()
+	var coll_shape: CollisionShape2D = CollisionShape2D.new()
 	coll_shape.position = part_pos
 	coll_shape.shape = rect_shape
 	coll_shape.name = str(tile_pos)
@@ -95,11 +95,11 @@ func add_frame_part(frame: VehicleFramePart, tile_pos: Vector2i, part_pos: Vecto
 	tiles[tile_pos].collision_shape = coll_shape
 
 
-func add_mounted_part(part: VehicleMountedPart, tile_pos: Vector2i, part_pos: Vector2):
-	var data := layout.get_grid_data_at(tile_pos)
+func add_mounted_part(part: VehicleMountedPart, tile_pos: Vector2i, part_pos: Vector2) -> void:
+	var data: VehicleGridPartData = layout.get_grid_data_at(tile_pos)
 	var node2d: Node2D
 	if part.game_mode_texture:
-		var sprite:= Sprite2D.new()
+		var sprite: Sprite2D = Sprite2D.new()
 		sprite.position = part_pos
 		sprite.texture = part.game_mode_texture
 		node2d = sprite
@@ -115,7 +115,7 @@ func add_mounted_part(part: VehicleMountedPart, tile_pos: Vector2i, part_pos: Ve
 	node2d.name = str(tile_pos)
 
 	mounted_nodes.add_child(node2d)
-	tiles[tile_pos].mounted_node = node2d
+	tiles[tile_pos].mounted_part_node = node2d
 
 	if part.full_visual_replacement:
 		tiles[tile_pos].frame_node.hide()
@@ -123,17 +123,17 @@ func add_mounted_part(part: VehicleMountedPart, tile_pos: Vector2i, part_pos: Ve
 	part.init(data, self)
 
 
-func tick_parts():
+func tick_parts() -> void:
 	var delta: float = part_tick_interval / 60.0
 
 	used_power = 0.0
 	power_supply_ratio = 0.0
 	var total_power: float = 0
 
-	for tile_pos in layout.get_all_mounted_part_tiles():
-		var part := layout.get_mounted_part_at(tile_pos)
-		var data := layout.get_grid_data_at(tile_pos)
-		if part.enabled:
+	for tile_pos: Vector2i in layout.get_all_mounted_part_tiles():
+		var part: VehicleMountedPart = layout.get_mounted_part_at(tile_pos)
+		var data: VehicleGridPartData = layout.get_grid_data_at(tile_pos)
+		if data.enabled:
 			total_power += part.get_power_production(data)
 			used_power += part.get_power_usage(data)
 
@@ -162,15 +162,16 @@ func tick_parts():
 	acceleration_force = 0
 	rotation_torque = 0
 	for tile_pos: Vector2i in layout.mounted_parts.keys():
-		var part_info:= layout.mounted_parts[tile_pos]
-		if part_info.enabled:
-			part_info.part.tick(part_info, self, tile_pos, delta)
+		var data: VehicleGridPartData = layout.get_grid_data_at(tile_pos)
+		var part: VehicleMountedPart = layout.get_mounted_part_at(tile_pos)
+		if data.enabled:
+			part.tick(data, self, tile_pos, delta)
 
-	for object in mounted_part_nodes:
+	for object: VehicleMountedPartNode in mounted_part_nodes:
 		object.tick(self, delta)
 
 
-func update_stats():
+func update_stats() -> void:
 	stats = layout.get_stats()
 
 	if stats.weight > 1:
@@ -188,7 +189,7 @@ func update_stats():
 
 
 func get_tile_transform(tile_pos: Vector2i, data: VehicleGridPartData = null)-> Transform2D:
-	var trans:= Transform2D()
+	var trans: Transform2D = Transform2D()
 	if data:
 		trans = trans.rotated(Vector2.UP.angle_to(data.rotation))
 	trans.origin = Vector2(tile_pos) * PART_SIZE # + Vector2.ONE * PART_SIZE * 0.5
@@ -200,3 +201,4 @@ func get_tile_transform(tile_pos: Vector2i, data: VehicleGridPartData = null)-> 
 class Tile:
 	var frame_node: Node2D
 	var mounted_part_node: Node2D
+	var collision_shape: CollisionShape2D
