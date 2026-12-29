@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://76x5fp3g53gj"]
+
+[ext_resource type="Script" uid="uid://gy006rsvoxo" path="res://modules/vehicle_editor/vehicle_editor.gd" id="1_48s62"]
+[ext_resource type="Script" uid="uid://dgieykyq1rlth" path="res://modules/vehicle_editor/resource_info.gd" id="2_6weiy"]
+
+[sub_resource type="Resource" id="Resource_6qb1v"]
+script = ExtResource("2_6weiy")
+name = &"Iron"
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_ws14t"]
+script = ExtResource("2_6weiy")
+name = &"Titanium"
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_7vnmv"]
+script = ExtResource("2_6weiy")
+name = &"Gold"
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_pvv41"]
+script = ExtResource("2_6weiy")
+name = &"Uranium"
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[node name="VehicleEditor" type="Control" unique_id=892764639]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_48s62")
+resources = Array[ExtResource("2_6weiy")]([SubResource("Resource_6qb1v"), SubResource("Resource_ws14t"), SubResource("Resource_7vnmv"), SubResource("Resource_pvv41")])
+
+[node name="ResourcesPanel" type="PanelContainer" parent="." unique_id=961686782]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 40.0
+grow_horizontal = 2
+
+[node name="ResourcesSplitter" type="HBoxContainer" parent="ResourcesPanel" unique_id=1225393203]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://br8ls4yuypl3o"]
+
+[ext_resource type="Script" uid="uid://btbkdhufv4k6t" path="res://modules/vehicle_editor/resource_info_display.gd" id="1_k6f4m"]
+
+[node name="ResourceInfoDisplay" type="HBoxContainer" unique_id=1143891638]
+offset_right = 13.0
+offset_bottom = 23.0
+script = ExtResource("1_k6f4m")
+
+[node name="NameFallback" type="Label" parent="." unique_id=1137224182]
+visible = false
+layout_mode = 2
+
+[node name="IconRect" type="TextureRect" parent="." unique_id=412589307]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+stretch_mode = 2
+
+[node name="Counter" type="Label" parent="." unique_id=287230206]
+layout_mode = 2
