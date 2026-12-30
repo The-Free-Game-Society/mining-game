@@ -55,8 +55,8 @@ root/
     ├── assets_external/ # Every 3rd party asset(pack) and their custom licenses
     ├── components/      # Scripts and scenes that are reusable across modules
     ├── data/            # Static game data from custom resources (.tres), no scripts
-    ├── editor_scripts/  # For scripts that are run manually 
-    ├── global/          
+    ├── editor_scripts/  # For scripts that are run manually
+    ├── global/
       ├── autoload/      # Autoload scenes and scripts
       └── static/        # Static classes
     ├── modules/         # Level, world, main menu, tutorial, etc
