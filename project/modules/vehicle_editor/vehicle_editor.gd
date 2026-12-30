@@ -10,6 +10,6 @@ const RESOURCE_INFO_DISPLAY: PackedScene = preload("uid://br8ls4yuypl3o")
 
 func _ready()-> void:
 	for resource_info: ResourceInfo in resources:
-		var resource_info_display: ResourceInfoDisplay = RESOURCE_INFO_DISPLAY.instantiate()
-		resource_info_display.resource_info = resource_info
-		resources_splitter.add_child(resource_info_display)
+		var counter_info_display: CounterInfoDisplay = RESOURCE_INFO_DISPLAY.instantiate()
+		counter_info_display.counter_info = resource_info
+		resources_splitter.add_child(counter_info_display)

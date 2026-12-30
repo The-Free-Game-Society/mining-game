@@ -2,26 +2,170 @@
 
 [ext_resource type="Script" uid="uid://gy006rsvoxo" path="res://modules/vehicle_editor/vehicle_editor.gd" id="1_48s62"]
 [ext_resource type="Script" uid="uid://dgieykyq1rlth" path="res://modules/vehicle_editor/resource_info.gd" id="2_6weiy"]
+[ext_resource type="PackedScene" uid="uid://cvq0bgdmu0taq" path="res://modules/vehicle_editor/shop_item.tscn" id="3_7vnmv"]
+[ext_resource type="Script" uid="uid://d1kk10weupiq1" path="res://modules/vehicle_editor/counter_info.gd" id="5_ak8rg"]
+[ext_resource type="PackedScene" uid="uid://br8ls4yuypl3o" path="res://modules/vehicle_editor/counter_info_display.tscn" id="5_pvv41"]
 
 [sub_resource type="Resource" id="Resource_6qb1v"]
 script = ExtResource("2_6weiy")
-name = &"Iron"
+display_name = &"Iron"
 metadata/_custom_type_script = "uid://dgieykyq1rlth"
 
 [sub_resource type="Resource" id="Resource_ws14t"]
 script = ExtResource("2_6weiy")
-name = &"Titanium"
+type = 1
+display_name = &"Titanium"
 metadata/_custom_type_script = "uid://dgieykyq1rlth"
 
 [sub_resource type="Resource" id="Resource_7vnmv"]
 script = ExtResource("2_6weiy")
-name = &"Gold"
+type = 2
+display_name = &"Gold"
 metadata/_custom_type_script = "uid://dgieykyq1rlth"
 
 [sub_resource type="Resource" id="Resource_pvv41"]
 script = ExtResource("2_6weiy")
-name = &"Uranium"
+type = 3
+display_name = &"Uranium"
 metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_ak8rg"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 1
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_uohba"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 3
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_v4uyv"]
+script = ExtResource("2_6weiy")
+type = 1
+display_name = &"Titanium"
+count = 1
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_460us"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_sm154"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_61m0b"]
+script = ExtResource("2_6weiy")
+type = 2
+display_name = &"Gold"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_gbpk8"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 15
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_ex7n0"]
+script = ExtResource("2_6weiy")
+type = 2
+display_name = &"Gold"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_so8fm"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_ikos8"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_hdrju"]
+script = ExtResource("2_6weiy")
+type = 1
+display_name = &"Titanium"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_4rq3b"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_yhllf"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_ooprv"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_i8uvw"]
+script = ExtResource("2_6weiy")
+type = 2
+display_name = &"Gold"
+count = 5
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_diua4"]
+script = ExtResource("2_6weiy")
+display_name = &"Iron"
+count = 10
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_2scn8"]
+script = ExtResource("2_6weiy")
+type = 3
+display_name = &"Uranium"
+count = 20
+metadata/_custom_type_script = "uid://dgieykyq1rlth"
+
+[sub_resource type="Resource" id="Resource_k443v"]
+script = ExtResource("5_ak8rg")
+display_name = &"Weight"
+metadata/_custom_type_script = "uid://d1kk10weupiq1"
+
+[sub_resource type="Resource" id="Resource_hw0v6"]
+script = ExtResource("5_ak8rg")
+display_name = &"Acceleration"
+metadata/_custom_type_script = "uid://d1kk10weupiq1"
+
+[sub_resource type="Resource" id="Resource_iev4a"]
+script = ExtResource("5_ak8rg")
+display_name = &"Min Power Produced"
+metadata/_custom_type_script = "uid://d1kk10weupiq1"
+
+[sub_resource type="Resource" id="Resource_rpio0"]
+script = ExtResource("5_ak8rg")
+display_name = &"Max Power Produced"
+metadata/_custom_type_script = "uid://d1kk10weupiq1"
+
+[sub_resource type="Resource" id="Resource_rfk0l"]
+script = ExtResource("5_ak8rg")
+display_name = &"Power Storage"
+metadata/_custom_type_script = "uid://d1kk10weupiq1"
+
+[sub_resource type="Resource" id="Resource_uw4wp"]
+script = ExtResource("5_ak8rg")
+display_name = &"Max Power Required"
+metadata/_custom_type_script = "uid://d1kk10weupiq1"
 
 [node name="VehicleEditor" type="Control" unique_id=892764639]
 layout_mode = 3
@@ -32,6 +176,135 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_48s62")
 resources = Array[ExtResource("2_6weiy")]([SubResource("Resource_6qb1v"), SubResource("Resource_ws14t"), SubResource("Resource_7vnmv"), SubResource("Resource_pvv41")])
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1763743779]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="VehicleView" type="SubViewportContainer" parent="HBoxContainer" unique_id=501281031]
+layout_mode = 2
+size_flags_horizontal = 3
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="HBoxContainer/VehicleView" unique_id=346075524]
+handle_input_locally = false
+size = Vector2i(832, 648)
+render_target_update_mode = 4
+
+[node name="Camera2D" type="Camera2D" parent="HBoxContainer/VehicleView/SubViewport" unique_id=1201260165]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="HBoxContainer/VehicleView/SubViewport" unique_id=1159598948]
+
+[node name="ShopPanel" type="TabContainer" parent="HBoxContainer" unique_id=1833874848]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+tab_alignment = 1
+current_tab = 1
+
+[node name="Frame" type="ScrollContainer" parent="HBoxContainer/ShopPanel" unique_id=767040049]
+visible = false
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 0
+
+[node name="ItemsList" type="VBoxContainer" parent="HBoxContainer/ShopPanel/Frame" unique_id=1680335428]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShopItem" parent="HBoxContainer/ShopPanel/Frame/ItemsList" unique_id=1023018708 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_ak8rg")])
+item_name = "Light Frame"
+
+[node name="ShopItem2" parent="HBoxContainer/ShopPanel/Frame/ItemsList" unique_id=1474717619 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_uohba")])
+item_name = "Solid Frame"
+
+[node name="ShopItem3" parent="HBoxContainer/ShopPanel/Frame/ItemsList" unique_id=1737868624 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_v4uyv")])
+item_name = "Armoured Frame"
+
+[node name="Parts" type="ScrollContainer" parent="HBoxContainer/ShopPanel" unique_id=1200041518]
+layout_mode = 2
+horizontal_scroll_mode = 0
+metadata/_tab_index = 1
+
+[node name="ItemsList" type="VBoxContainer" parent="HBoxContainer/ShopPanel/Parts" unique_id=1194975331]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShopItem" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=1414230519 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_460us")])
+item_name = "Wheel"
+
+[node name="ShopItem2" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=1667848497 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_sm154"), SubResource("Resource_61m0b")])
+item_name = "Thrusters"
+
+[node name="ShopItem3" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=1470792348 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_gbpk8"), SubResource("Resource_ex7n0")])
+item_name = "Generator"
+
+[node name="ShopItem4" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=1565663851 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_so8fm")])
+item_name = "Solar Panel"
+
+[node name="ShopItem5" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=26701280 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_ikos8"), SubResource("Resource_hdrju")])
+item_name = "Chain Gun"
+
+[node name="ShopItem6" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=428936651 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_4rq3b")])
+item_name = "Drill"
+
+[node name="ShopItem7" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=1987206100 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_yhllf")])
+item_name = "Gun"
+
+[node name="ShopItem8" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=264628086 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_ooprv"), SubResource("Resource_i8uvw")])
+item_name = "Battery"
+
+[node name="ShopItem9" parent="HBoxContainer/ShopPanel/Parts/ItemsList" unique_id=891383939 instance=ExtResource("3_7vnmv")]
+layout_mode = 2
+prices = Array[ExtResource("2_6weiy")]([SubResource("Resource_diua4"), SubResource("Resource_2scn8")])
+item_name = "Bomb"
+
+[node name="ZoomControls" type="HBoxContainer" parent="." unique_id=1765125043]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -47.0
+offset_right = 60.0
+offset_bottom = -16.0
+grow_vertical = 0
+
+[node name="ZoomOutButton" type="Button" parent="ZoomControls" unique_id=971726230]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = "-"
+
+[node name="ZoomInButton" type="Button" parent="ZoomControls" unique_id=704870355]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+text = "+"
 
 [node name="ResourcesPanel" type="PanelContainer" parent="." unique_id=961686782]
 layout_mode = 1
@@ -48,3 +321,42 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
+
+[node name="StatsPanel" type="PanelContainer" parent="." unique_id=298769786]
+editor_description = "These are stats the vehicle editor needs knowledge of in order to modify, so I'm "
+layout_mode = 0
+offset_right = 232.0
+offset_bottom = 158.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StatsPanel" unique_id=406331155]
+layout_mode = 2
+
+[node name="Weight" parent="StatsPanel/VBoxContainer" unique_id=1143891638 instance=ExtResource("5_pvv41")]
+layout_mode = 2
+counter_info = SubResource("Resource_k443v")
+suffix = "kg"
+
+[node name="Acceleration" parent="StatsPanel/VBoxContainer" unique_id=1248635198 instance=ExtResource("5_pvv41")]
+layout_mode = 2
+counter_info = SubResource("Resource_hw0v6")
+suffix = "a"
+
+[node name="MinPowerProduced" parent="StatsPanel/VBoxContainer" unique_id=1704452660 instance=ExtResource("5_pvv41")]
+layout_mode = 2
+counter_info = SubResource("Resource_iev4a")
+suffix = "KW"
+
+[node name="MaxPowerProduced" parent="StatsPanel/VBoxContainer" unique_id=1987287632 instance=ExtResource("5_pvv41")]
+layout_mode = 2
+counter_info = SubResource("Resource_rpio0")
+suffix = "KW"
+
+[node name="PowerStorage" parent="StatsPanel/VBoxContainer" unique_id=2027228690 instance=ExtResource("5_pvv41")]
+layout_mode = 2
+counter_info = SubResource("Resource_rfk0l")
+suffix = "KWh"
+
+[node name="MaxPowerRequired" parent="StatsPanel/VBoxContainer" unique_id=1719534995 instance=ExtResource("5_pvv41")]
+layout_mode = 2
+counter_info = SubResource("Resource_uw4wp")
+suffix = "KW"

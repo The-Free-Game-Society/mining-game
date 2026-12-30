@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://cvq0bgdmu0taq"]
+
+[ext_resource type="Script" uid="uid://cesv0qi4tbdvq" path="res://modules/vehicle_editor/shop_item.gd" id="1_sm154"]
+
+[node name="ShopItem" type="Button" unique_id=1667848497 groups=["shop_items"]]
+custom_minimum_size = Vector2(60, 60)
+offset_right = 157.0
+offset_bottom = 58.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+focus_mode = 0
+toggle_mode = true
+button_mask = 7
+script = ExtResource("1_sm154")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1032019976]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="IconRect" type="TextureRect" parent="HBoxContainer" unique_id=799985183]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=2056647925]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PriceTags" type="VFlowContainer" parent="HBoxContainer" unique_id=1286298762]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+mouse_filter = 2
+
+[node name="SelectionRing" type="ReferenceRect" parent="." unique_id=596109925]
+editor_description = "Should probs be changed to something better looking eventually."
+visible = false
+layout_mode = 0
+size_flags_horizontal = 3
+mouse_filter = 2
+border_width = 2.0
+editor_only = false
+
+[connection signal="toggled" from="." to="." method="_on_toggled"]
+[connection signal="gui_input" from="HBoxContainer" to="HBoxContainer" method="_on_gui_input"]

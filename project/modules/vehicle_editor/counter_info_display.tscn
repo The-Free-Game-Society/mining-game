@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://br8ls4yuypl3o"]
 
-[ext_resource type="Script" uid="uid://btbkdhufv4k6t" path="res://modules/vehicle_editor/resource_info_display.gd" id="1_k6f4m"]
+[ext_resource type="Script" uid="uid://btbkdhufv4k6t" path="res://modules/vehicle_editor/counter_info_display.gd" id="1_sesq5"]
 
-[node name="ResourceInfoDisplay" type="HBoxContainer" unique_id=1143891638]
+[node name="CounterInfoDisplay" type="HBoxContainer" unique_id=1143891638]
 offset_right = 13.0
 offset_bottom = 23.0
-script = ExtResource("1_k6f4m")
+script = ExtResource("1_sesq5")
 
 [node name="NameFallback" type="Label" parent="." unique_id=1137224182]
 visible = false
@@ -14,7 +14,10 @@ layout_mode = 2
 [node name="IconRect" type="TextureRect" parent="." unique_id=412589307]
 custom_minimum_size = Vector2(8, 8)
 layout_mode = 2
+tooltip_text = "Iron"
 stretch_mode = 2
 
 [node name="Counter" type="Label" parent="." unique_id=287230206]
 layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
