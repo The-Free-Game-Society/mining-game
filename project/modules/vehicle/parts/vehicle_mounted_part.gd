@@ -1,4 +1,3 @@
-@abstract
 class_name VehicleMountedPart
 extends VehicleBasePart
 
@@ -29,11 +28,11 @@ func get_game_mode_texture()-> Texture2D:
 	return game_mode_texture
 
 
-func init(_data: VehicleGridPartData, _vehicle: Vehicle):
+func init(_data: VehicleGridPartData, _vehicle: Vehicle)-> void:
 	pass
 
 
-func tick(_data: VehicleGridPartData, _vehicle: Vehicle, _tile_pos: Vector2i, _delta: float):
+func tick(_data: VehicleGridPartData, _vehicle: Vehicle, _tile_pos: Vector2i, _delta: float)-> void:
 	pass
 
 

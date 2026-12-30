@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VehicleFramePart" format=3 uid="uid://ltplv6qsdb1r"]
+
+[ext_resource type="Script" uid="uid://swqcpl6mht0m" path="res://modules/ores/ore_amount.gd" id="1_n6oyb"]
+[ext_resource type="Script" uid="uid://c3uos6nbpwln6" path="res://modules/vehicle/parts/vehicle_frame_part.gd" id="2_lx5ab"]
+[ext_resource type="Texture2D" uid="uid://cje5hvanbluxx" path="res://assets/textures/vehicle/frame/light_structure.png" id="3_lx5ab"]
+
+[resource]
+script = ExtResource("2_lx5ab")
+hitpoints = 1
+texture = ExtResource("3_lx5ab")
+name = "Light Frame"
+description = "It's a light frame"
+weight = 1
+metadata/_custom_type_script = "uid://c3uos6nbpwln6"
