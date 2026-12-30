@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="VehicleMountedPart" format=3 uid="uid://b0gnx5ep6rrhf"]
+
+[ext_resource type="Texture2D" uid="uid://bj1njcw703khb" path="res://assets/textures/vehicle/mounted/cabin.png" id="1_my68n"]
+[ext_resource type="Script" uid="uid://swqcpl6mht0m" path="res://modules/ores/ore_amount.gd" id="2_8eprk"]
+[ext_resource type="Script" uid="uid://du6i2sutfml23" path="res://modules/vehicle/parts/vehicle_mounted_part.gd" id="3_ck8ux"]
+
+[resource]
+script = ExtResource("3_ck8ux")
+build_mode_texture = ExtResource("1_my68n")
+game_mode_texture = ExtResource("1_my68n")
+full_visual_replacement = true
+name = "Cabin"
+weight = 10
+metadata/_custom_type_script = "uid://du6i2sutfml23"
