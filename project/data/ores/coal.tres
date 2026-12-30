@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Ore" format=3 uid="uid://deavhmg42oede"]
+
+[ext_resource type="Texture2D" uid="uid://dljpsgyg6cpp0" path="res://assets/textures/ores/icon/coal_icon.png" id="1_gsth3"]
+[ext_resource type="Script" uid="uid://csyr8qf3t7krh" path="res://modules/ores/ore.gd" id="1_vajis"]
+[ext_resource type="Texture2D" uid="uid://b3xmc6ry3yn51" path="res://assets/textures/ores/level/coal_ore.png" id="2_wvxim"]
+
+[resource]
+script = ExtResource("1_vajis")
+name = "Coal"
+level_texture = ExtResource("2_wvxim")
+icon = ExtResource("1_gsth3")
+metadata/_custom_type_script = "uid://csyr8qf3t7krh"
