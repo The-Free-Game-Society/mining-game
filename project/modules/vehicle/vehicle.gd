@@ -9,6 +9,8 @@ const PART_SIZE: int = 64
 @export var rolling_friction: float = 0.2
 @export var brake_friction: float = 2.0
 @export var mass_impact: float = 0.0025
+@export var frame_nodes: Node2D
+@export var mounted_nodes: Node2D
 
 var layout: VehicleLayout
 var stats: VehicleStats
@@ -23,10 +25,6 @@ var mounted_part_nodes: Array[VehicleMountedPartNode]
 var coll_shape_tile_pos_lookup: Dictionary[int, Vector2i]
 var frame_damage: Dictionary[Vector2i, float]
 var tiles: Dictionary[Vector2i, Tile]
-
-@onready var frame_nodes: Node2D = $"frame Nodes"
-@onready var mounted_nodes: Node2D = $"Mounted Nodes"
-@onready var camera: Camera2D = $Camera2D
 
 
 func _physics_process(delta: float) -> void:
@@ -104,6 +102,7 @@ func add_mounted_part(part: VehicleMountedPart, tile_pos: Vector2i, part_pos: Ve
 		sprite.texture = part.game_mode_texture
 		node2d = sprite
 	else:
+		assert(part.game_mode_scene, "Requires scene if no game mode texture is supplied")
 		var object: VehicleMountedPartNode = part.game_mode_scene.instantiate()
 		object.position = part_pos
 		object.init(part)

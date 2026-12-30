@@ -9,5 +9,5 @@ var enabled: bool = true
 var live_data: Dictionary
 
 
-func _init(rot: Vector2i = Vector2i.UP):
+func _init(rot: Vector2i = Vector2i.UP)-> void:
 	rotation = rot
