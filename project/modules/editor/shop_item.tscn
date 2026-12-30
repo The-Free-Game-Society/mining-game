@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cvq0bgdmu0taq"]
 
-[ext_resource type="Script" uid="uid://cesv0qi4tbdvq" path="res://modules/vehicle_editor/shop_item.gd" id="1_sm154"]
+[ext_resource type="Script" uid="uid://cesv0qi4tbdvq" path="res://modules/editor/shop_item.gd" id="1_sm154"]
 
 [node name="ShopItem" type="Button" unique_id=1667848497 groups=["shop_items"]]
 custom_minimum_size = Vector2(60, 60)

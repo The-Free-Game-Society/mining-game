@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://br8ls4yuypl3o"]
 
-[ext_resource type="Script" uid="uid://btbkdhufv4k6t" path="res://modules/vehicle_editor/counter_info_display.gd" id="1_sesq5"]
+[ext_resource type="Script" uid="uid://btbkdhufv4k6t" path="res://modules/editor/counter_info_display.gd" id="1_sesq5"]
 
 [node name="CounterInfoDisplay" type="HBoxContainer" unique_id=1143891638]
 offset_right = 13.0
