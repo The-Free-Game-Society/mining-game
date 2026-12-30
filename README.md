@@ -1,4 +1,4 @@
-# ProjectTemplate
+# Mining Game (Game #1)
 
 ## License
 
@@ -7,34 +7,72 @@ This project is dual-licensed:
 - `CC BY-NC-SA 4.0` for all assets
 - `MIT` for everything else
 
-## Programming automation & tools
+## Setup
 
-Install Git, Git LFS, and Python 3.9 or newer before running setup. Setup downloads the pinned gdstyle binary into a local cache and verifies its checksum. No Rust installation or global gdstyle installation is needed.
+Install Git and Python 3.9 or newer before running setup.
 
-1. Clone the repo, and run the setup scripts:
-   1. Linux:
+Clone the repo, and run the setup scripts:
 
-   ```
-   bash setup.sh
-   ```
+Windows
+```
+setup.bat
+```
 
-   1. Windows:
+Linux
+```
+bash setup.sh
+```
 
-   ```
-   setup.bat
-   ```
 
-2. Optional recommended software:
-   - Editor: [VSCode](https://code.visualstudio.com/) full IDE with advanced functionality compared to the Godot Editor (but needs to be configured properly with the [GDScript Formatter and Linter Extension](https://marketplace.visualstudio.com/items?itemName=EddieDover.gdscript-formatter-linter) ?)
-   - Check lint with `python scripts/gdstyle.py check project/`.
-   - Format with `python scripts/gdstyle.py fmt project/` or check formatting with `python scripts/gdstyle.py fmt --check project/`.
+## Working with an IDE
 
-3. Optional GUT (Godot Unit Testing) addon:
-   - The automation expects optional GUT tests to be found in `project/tests/unit/`
+The project comes with an addon for the Godot Editor that handles formatting and linting automatically. If you aren't using the Editor you'll have to run those manually.
+
+- Check lint with `python scripts/gdstyle.py check project/`.
+- Format with `python scripts/gdstyle.py fmt project/` or check formatting with `python scripts/gdstyle.py fmt --check project/`.
+
+## Contributing
+
+- Join our Github organization by triggering an invite via [this form](https://tally.so/r/RWDBlv). You have to accept the invite that'll be sent to your email address.
+- You won't have write access to any repository until an admin has added you to the programming team
+- When you contribute to a repository you have to clone it, create a branch and then submit your changes via a Pull Request
+- That PR will run some checks that may take a few minutes. Once they've passed a code review is usually required before the PR gets merged
+
+## Recommended project structure
+
+```
+root/
+├── .github/             # GitHub Actions workflows, issue templates, and PR rules
+├── .hooks/              # Local Git hooks (pre-commit formatting, linting)
+├── scripts/             # Build, export, and CI automation scripts, no godot scripts
+└── project/             # Godot project root, project.godot sits here
+    ├── addons/          # Godot default
+    ├── assets/          # Assets made by us (under CC BY-NC-SA 4.0)
+      ├── audio/
+        ├── music/
+        └── sfx/
+      └── textures/
+    ├── assets_external/ # Every 3rd party asset(pack) and their custom licenses
+    ├── components/      # Scripts and scenes that are reusable across modules
+    ├── data/            # Static game data from custom resources (.tres), no scripts
+    ├── editor_scripts/  # For scripts that are run manually
+    ├── global/
+      ├── autoload/      # Autoload scenes and scripts
+      └── static/        # Static classes
+    ├── modules/         # Level, world, main menu, tutorial, etc
+    ├── shaders/
+    └── tests/           # Unit tests
+  ```
+
+- Directory and file names must be in snake case
+- Scenes and their scripts go together, don't use root "scenes" and "scripts" folders
+- Every asset produced by us that's not a godot file type (.tscn, .gd, .res, etc) goes into the `project/assets/` directory that has the  CC BY-NC-SA 4.0 license file at the root level
+- Every other 3rd party assets goes into `project/assets_external`
+- No extra files in project/ main directory that aren't required
+
 
 ## Important programming notes
 
 - The pre-commit hooks format and lint GDScript using gdstyle. Formatting can change files during a commit, requiring you to stage the changes and retry.
-- We will use Tabs for indentation ( it's being enforced by our Formatter )
-- We will store all assets (art, audio) in `project/assets/`
-- Assets that come with a custom license, for example google fonts, cannot be stored in the default assets folder as it already contains a license that covers all the sub folders as well
+- We will use Tabs for indentation (it's being enforced by our Formatter)
+- Optional GUT (Godot Unit Testing) addon: optional GUT tests are expected to be placed in `project/tests/unit/`

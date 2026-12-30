@@ -6,11 +6,15 @@ extends Resource
 @export var grid_data: Dictionary[Vector2i, VehicleGridPartData]
 
 
-func add_frame(pos: Vector2i, frame: VehicleFramePart):
+func add_frame(pos: Vector2i, frame: VehicleFramePart) -> void:
 	frame_parts[pos] = frame
 
 
-func add_mounted_part(pos: Vector2i, part: VehicleMountedPart, rotation: Vector2i = Vector2i.UP):
+func add_mounted_part(
+	pos: Vector2i,
+	part: VehicleMountedPart,
+	rotation: Vector2i = Vector2i.UP,
+) -> void:
 	assert(has_frame_at(pos) and not has_mounted_part_at(pos))
 	mounted_parts[pos] = part
 	grid_data[pos] = VehicleGridPartData.new(rotation)
@@ -26,22 +30,24 @@ func remove_frame(pos: Vector2i, with_integrity_check: bool = false)-> Array[Vec
 		var patches: Array[Array] = _integrity_check()
 		if patches.size() > 1:
 			patches.pop_front()
-			for patch in patches:
-				for tile in patch:
+			for patch: Array in patches:
+				for tile: Vector2i in patch:
 					_do_remove_frame(tile)
 					removed_arr.append(tile)
 
 	return removed_arr
 
 
-func _do_remove_frame(pos: Vector2i):
+func _do_remove_frame(pos: Vector2i) -> void:
 	if has_mounted_part_at(pos):
 		remove_part(pos)
-	frame_parts.erase(pos)
+	if not frame_parts.erase(pos):
+		push_warning("_do_remove_frame(%s): part doesn't exist" % str(pos))
 
 
-func remove_part(pos: Vector2i):
-	mounted_parts.erase(pos)
+func remove_part(pos: Vector2i) -> void:
+	if not mounted_parts.erase(pos):
+		push_warning("remove_part(%s): part doesn't exist" % str(pos))
 
 
 func _integrity_check(without_tiles: Array[Vector2i] = [])-> Array[Array]:
@@ -52,10 +58,10 @@ func _integrity_check(without_tiles: Array[Vector2i] = [])-> Array[Array]:
 	computed_tiles += patches[0].size()
 
 	while computed_tiles < frame_parts.keys().size() - without_tiles.size():
-		for pos in frame_parts.keys():
+		for pos: Vector2i in frame_parts.keys():
 			if pos in without_tiles:
 				continue
-			var has_tile_been_computed:= false
+			var has_tile_been_computed: bool = false
 			for patch: Array[Vector2i] in patches:
 				if pos in patch:
 					has_tile_been_computed = true
@@ -75,7 +81,7 @@ func _get_patch(starting_tile: Vector2i, without_tiles: Array[Vector2i] = [])-> 
 
 	while not new_tiles.is_empty():
 		var current_tile: Vector2i = new_tiles.pop_front()
-		for neighbor in get_neighbor_frames(current_tile):
+		for neighbor: Vector2i in get_neighbor_frames(current_tile):
 			if neighbor in without_tiles:
 				continue
 			if neighbor not in tiles and neighbor not in new_tiles:
@@ -128,8 +134,8 @@ func has_mounted_part_at(pos: Vector2i)-> bool:
 
 
 func has_neighbor_frame(pos: Vector2i, only_horizontal: bool = true)-> bool:
-	for x in range(-1, 2):
-		for y in range(-1, 2):
+	for x: int in range(-1, 2):
+		for y: int in range(-1, 2):
 			if x == 0 and y == 0:
 				continue
 			if only_horizontal and x != 0 and y != 0:
@@ -140,10 +146,10 @@ func has_neighbor_frame(pos: Vector2i, only_horizontal: bool = true)-> bool:
 
 
 func get_weight()-> int:
-	var result:= 0
-	for part in get_all_frame_parts():
+	var result: int = 0
+	for part: VehicleFramePart in get_all_frame_parts():
 		result += part.weight
-	for pos in get_all_mounted_part_tiles():
+	for pos: Vector2i in get_all_mounted_part_tiles():
 		result += get_mounted_part_at(pos).weight
 	return result
 
@@ -156,6 +162,10 @@ func get_all_mounted_part_tiles()-> Array[Vector2i]:
 	return mounted_parts.keys()
 
 
+func get_all_mounted_parts()-> Array[VehicleMountedPart]:
+	return mounted_parts.values()
+
+
 func get_mounted_part_at(pos: Vector2i)-> VehicleMountedPart:
 	if not mounted_parts.has(pos):
 		return null
@@ -164,11 +174,11 @@ func get_mounted_part_at(pos: Vector2i)-> VehicleMountedPart:
 
 func get_neighbor_frames(pos: Vector2i)-> Array[Vector2i]:
 	var result: Array[Vector2i]
-	for x in range(-1, 2):
-		for y in range(-1, 2):
+	for x: int in range(-1, 2):
+		for y: int in range(-1, 2):
 			if x == 0 and y == 0 or (x != 0 and y != 0):
 				continue
-			var neighbor_pos:= Vector2i(x, y) + pos
+			var neighbor_pos: Vector2i = Vector2i(x, y) + pos
 			if has_frame_at(neighbor_pos):
 				result.append(neighbor_pos)
 	return result
@@ -182,9 +192,9 @@ func get_mounted_parts_of_type(
 	var result: Array[Vector2i]
 
 	for pos: Vector2i in mounted_parts.keys():
-		var mounted_part := get_mounted_part_at(pos)
-		var data := get_grid_data_at(pos)
-		if mounted_part.part != filter_part:
+		var mounted_part: VehicleMountedPart = get_mounted_part_at(pos)
+		var data: VehicleGridPartData = get_grid_data_at(pos)
+		if mounted_part != filter_part:
 			continue
 		if rotation_white_list.is_empty() or data.rotation in rotation_white_list:
 			if not data.enabled and only_enabled:
@@ -195,6 +205,6 @@ func get_mounted_parts_of_type(
 
 
 func get_stats()-> VehicleStats:
-	var stats:= VehicleStats.new()
+	var stats: VehicleStats = VehicleStats.new()
 	stats.update(self)
 	return stats

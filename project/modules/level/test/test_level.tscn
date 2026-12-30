@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://bkiko7rq5tw1h"]
+
+[ext_resource type="Script" uid="uid://dammuro1qwtn2" path="res://modules/level/test/test_level.gd" id="1_n5mct"]
+[ext_resource type="Resource" uid="uid://k8vosabs1hqc" path="res://data/vehicle_parts/frame/cabin_frame.tres" id="2_g4iug"]
+[ext_resource type="Resource" uid="uid://b0gnx5ep6rrhf" path="res://data/vehicle_parts/mounted/cabin.tres" id="3_b4gtb"]
+[ext_resource type="Resource" uid="uid://ltplv6qsdb1r" path="res://data/vehicle_parts/frame/light_frame.tres" id="4_mlnkv"]
+
+[node name="TestLevel" type="Node2D" unique_id=2124091265]
+script = ExtResource("1_n5mct")
+cabin_frame = ExtResource("2_g4iug")
+cabin = ExtResource("3_b4gtb")
+light_frame = ExtResource("4_mlnkv")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1850966364]
