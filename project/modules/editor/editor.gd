@@ -33,6 +33,10 @@ func _on_mouse_detector_gui_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"zoom_out"):
 		zoom_out()
 
+	# TODO: Might also want to add arrows/WASD to pan camera.
+	if event is InputEventMouseMotion and Input.is_action_pressed(&"pan"):
+		camera.position -= (event as InputEventMouseMotion).screen_relative
+
 
 func _on_zoom_out_button_pressed() -> void:
 	zoom_out()
