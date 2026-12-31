@@ -17,6 +17,8 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+SceneLibrary="*uid://410fovpq1lkg"
+ResourceLibrary="*uid://o4gwmxmo1spv"
 GameData="*uid://ciew2r2n31bcy"
 
 [debug]

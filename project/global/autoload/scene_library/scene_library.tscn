@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://410fovpq1lkg"]
+
+[ext_resource type="Script" uid="uid://d3skyixrkf7y6" path="res://global/autoload/scene_library/scene_library.gd" id="1_wlyne"]
+[ext_resource type="PackedScene" uid="uid://dcfv25ycg2v15" path="res://modules/vehicle/vehicle.tscn" id="2_t272l"]
+
+[node name="SceneLibrary" type="Node" unique_id=1696660830]
+script = ExtResource("1_wlyne")
+vehicle = ExtResource("2_t272l")
