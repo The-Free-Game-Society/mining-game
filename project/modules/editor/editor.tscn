@@ -30,6 +30,8 @@ type = 3
 display_name = &"Uranium"
 metadata/_custom_type_script = "uid://dgieykyq1rlth"
 
+[sub_resource type="TileSet" id="TileSet_642ju"]
+
 [sub_resource type="Resource" id="Resource_ak8rg"]
 script = ExtResource("2_k8vc8")
 display_name = &"Iron"
@@ -222,6 +224,8 @@ render_target_update_mode = 4
 unique_name_in_owner = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="HBoxContainer/MouseDetector/VehicleView/SubViewport" unique_id=1159598948]
+unique_name_in_owner = true
+tile_set = SubResource("TileSet_642ju")
 
 [node name="Icon" type="Sprite2D" parent="HBoxContainer/MouseDetector/VehicleView/SubViewport" unique_id=1761549582]
 texture = ExtResource("3_k8vc8")

@@ -2,6 +2,8 @@
 class_name ShopItem
 extends Button
 
+signal selected(shop_item: ShopItem)
+
 const RESOURCE_INFO_DISPLAY: PackedScene = preload("uid://br8ls4yuypl3o")
 const DISABLED_COLOR: Color = Color(0.5, 0.5, 0.5, 0.5)
 
@@ -46,3 +48,4 @@ func _process(_delta: float)-> void:
 func _on_toggled(_toggled_on: bool) -> void:
 	for shop_item: ShopItem in get_tree().get_nodes_in_group(&"shop_items"):
 		shop_item.set_pressed_no_signal(shop_item == self)# and toggled_on)
+	selected.emit(self)
