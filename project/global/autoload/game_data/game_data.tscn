@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ciew2r2n31bcy"]
+
+[ext_resource type="Script" uid="uid://dj5l0t7xw2fls" path="res://global/autoload/game_data/game_data.gd" id="1_xlj42"]
+
+[node name="GameData" type="Node" unique_id=1252288085]
+script = ExtResource("1_xlj42")
+vehicle_parts_directory = "res://data/vehicle_parts"

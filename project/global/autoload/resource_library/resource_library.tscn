@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://o4gwmxmo1spv"]
+
+[ext_resource type="Script" uid="uid://ci1ftrav6lj7c" path="res://global/autoload/resource_library/resource_library.gd" id="1_rpafq"]
+[ext_resource type="Resource" uid="uid://k8vosabs1hqc" path="res://data/vehicle_parts/frame/cabin_frame.tres" id="2_s7jgj"]
+[ext_resource type="Resource" uid="uid://b0gnx5ep6rrhf" path="res://data/vehicle_parts/mounted/cabin.tres" id="3_twwbt"]
+
+[node name="ResourceLibrary" type="Node" unique_id=2055866054]
+script = ExtResource("1_rpafq")
+cabin_frame = ExtResource("2_s7jgj")
+cabin_part = ExtResource("3_twwbt")
