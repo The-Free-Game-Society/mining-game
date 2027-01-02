@@ -5,6 +5,14 @@ extends MultiMeshInstance2D
 @export var tile_size: int = 16: set = _set_tile_size
 @export var tile_texture: Texture2D: set = _set_tile_texture
 @export var level_map: LevelMap
+## Extra tiles kept instanced beyond each screen edge, so small pans don't need a recolor.
+@export_range(0, 64) var cache_margin: int = 8: set = _set_cache_margin
+
+var camera_position: Vector2 = Vector2.ZERO: set = _set_camera_position
+var cols: int
+var rows: int
+var _origin_tile: Vector2i = Vector2i.ZERO
+var _view_size: Vector2 = Vector2.ZERO
 
 @onready var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -23,15 +31,13 @@ func _redraw(reset_cave: bool = true) -> void:
 	if multimesh == null or multimesh.instance_count == 0:
 		return
 	_rng.seed = level_map.seed
-	@warning_ignore("integer_division")
-	var world_to_screen_offset: Vector2i = Vector2i(rows/2, cols/2)
 	for i: int in range(multimesh.instance_count):
-		var world_coords: Vector2i = idx_to_grid(i) - world_to_screen_offset
+		var world_coords: Vector2i = _origin_tile + idx_to_grid(i)
 		var color: Color = Color.BLACK
 		if world_coords in level_map.carved_out_tiles:
 			pass
 		else:
-			var coords: Vector2 = grid_to_screen(world_coords)
+			var coords: Vector2 = grid_to_world(world_coords)
 			var density: float = level_map.density_map.get_noise_2dv(coords)
 			color = terrain_strength_colors[density_to_strength(density)]
 		multimesh.set_instance_color(i, color)
@@ -54,6 +60,7 @@ func density_to_strength(density: float) -> int:
 	
 func _ready() -> void:
 	_setup_multimesh()
+	make_start_cave()
 	_rebuild_grid()
 	get_viewport().size_changed.connect(_rebuild_grid)
 
@@ -69,6 +76,18 @@ func _set_tile_texture(value: Texture2D) -> void:
 		_apply_texture()
 
 
+func _set_cache_margin(value: int) -> void:
+	cache_margin = max(0, value)
+	if is_node_ready():
+		_rebuild_grid()
+
+
+func _set_camera_position(value: Vector2) -> void:
+	camera_position = value
+	if is_node_ready():
+		_update_view()
+
+
 func _setup_multimesh() -> void:
 	multimesh = MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_2D
@@ -82,16 +101,23 @@ func _setup_multimesh() -> void:
 func _apply_texture() -> void:
 	texture = tile_texture
 
-var cols: int
-var rows: int
+func screen_to_world(coords: Vector2) -> Vector2:
+	return coords + camera_position
 
+func world_to_screen(coords: Vector2) -> Vector2:
+	return coords - camera_position
+
+func world_to_grid(coords: Vector2) -> Vector2i:
+	return Vector2i((coords / tile_size).floor())
+
+func grid_to_world(coords: Vector2i) -> Vector2:
+	return Vector2(coords.x + 0.5, coords.y + 0.5) * tile_size
 
 func screen_to_grid(coords: Vector2) -> Vector2i:
-	var world_to_screen_offset: Vector2i = Vector2i(rows/2, cols/2)
-	return Vector2i((coords - Vector2.ONE * 0.5)/tile_size) - world_to_screen_offset
-	
-func grid_to_screen(coords: Vector2i) -> Vector2:
-	return Vector2(coords.x + 0.5, coords.y+0.5) * tile_size
+	return world_to_grid(screen_to_world(coords))
+
+func pan(screen_delta: Vector2) -> void:
+	camera_position -= screen_delta
 
 func idx_to_grid(idx: int) -> Vector2i:
 	return Vector2i(idx % cols, idx / cols)
@@ -104,8 +130,16 @@ func _rebuild_grid() -> void:
 	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
 		return
 
-	cols = ceili(viewport_size.x / float(tile_size))
-	rows = ceili(viewport_size.y / float(tile_size))
+	if _view_size == Vector2.ZERO:
+		# Start with world tile (0, 0) in the middle of the screen.
+		camera_position = Vector2(-(Vector2i(viewport_size / tile_size) / 2) * tile_size)
+	else:
+		camera_position += (_view_size - viewport_size) * 0.5
+	_view_size = viewport_size
+
+	var padding: int = 1 + 2 * _get_margin()
+	cols = ceili(viewport_size.x / float(tile_size)) + padding
+	rows = ceili(viewport_size.y / float(tile_size)) + padding
 	var total: int = cols * rows
 
 	var quad: QuadMesh = multimesh.mesh
@@ -125,12 +159,40 @@ func _rebuild_grid() -> void:
 			var pos: Vector2 = Vector2(x * tile_size + half, y * tile_size + half)
 			multimesh.set_instance_transform_2d(idx, Transform2D(0.0, pos))
 			idx += 1
-	_redraw()
+	_update_view(true)
+
+
+func _get_margin() -> int:
+	return 0 if Engine.is_editor_hint() else cache_margin
+
+
+func _update_view(force_redraw: bool = false) -> void:
+	if multimesh == null or multimesh.instance_count == 0:
+		return
+	var margin: int = _get_margin()
+	var camera_tile: Vector2i = world_to_grid(camera_position)
+	var offset: Vector2i = camera_tile - _origin_tile
+	var left_cache: bool = offset != offset.clamp(Vector2i.ZERO, Vector2i.ONE * margin * 2)
+	if force_redraw or left_cache:
+		_origin_tile = camera_tile - Vector2i.ONE * margin
+		_redraw(false)
+	position = world_to_screen(Vector2(_origin_tile * tile_size))
+	_update_texture_scroll()
+
+
+# TODO the shader samples in screen space, so offset it to keep textures anchored to the world.
+func _update_texture_scroll() -> void:
+	var shader_material: ShaderMaterial = material as ShaderMaterial
+	if shader_material == null or Engine.is_editor_hint():
+		return
+	var scroll_uv: Vector2 = camera_position.posmodv(_view_size) / _view_size
+	shader_material.set_shader_parameter("scroll_uv", scroll_uv)
 
 
 func make_start_cave() -> void:
 	# TODO make sure this is deterministic, it is not at the moment
 	level_map.carved_out_tiles = {}
+	level_map.carved_out_tiles_fringe = {}
 	make_cave_at_coords(Vector2i.ZERO, level_map.start_cave_min_radius, 1.0, true)
 	make_cave_at_coords(Vector2i.ZERO, level_map.start_cave_max_radius, level_map.start_cave_max_radius_density, false)
 
@@ -158,7 +220,7 @@ func make_cave_at_coords(center_coords: Vector2i, radius: int, density_threshold
 				if force_carving or density_threshold == 1.0:
 					cave_carve_out_tile(coords, force_carving)
 				else:
-					var noise_coords: Vector2 = grid_to_screen(coords)
+					var noise_coords: Vector2 = grid_to_world(coords)
 					var density: float = level_map.density_map.get_noise_2dv(noise_coords)
 					density = density * 0.5 + 0.5
 					density = density * (distance_squared / radius_squared)
@@ -170,7 +232,7 @@ func cave_carve_out_tile(coords: Vector2i, force_carving: bool) -> void:
 		_update_fringe(coords)
 
 func check_tile_resistance(world_coords: Vector2i, drill_strength: int) -> bool:
-	var coords: Vector2 = grid_to_screen(world_coords)
+	var coords: Vector2 = grid_to_world(world_coords)
 	var density: float = level_map.density_map.get_noise_2dv(coords)
 	return density_to_strength(density) <= drill_strength
 

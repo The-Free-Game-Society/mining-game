@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cmpybhqa4ovu8"]
-
-[ext_resource type="Script" uid="uid://by42l6pfug3i2" path="res://modules/level/test/test_level_drilling.gd" id="1_hukhl"]
-
-[node name="TestLevelDrilling" type="Node2D" unique_id=375619297]
-script = ExtResource("1_hukhl")
-
-[node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="." unique_id=427389033]
