@@ -25,7 +25,8 @@ func _ready() -> void:
 		biome_buttons[i].pressed.connect(load_biome.bind(i))
 	(%SaveButton as Button).pressed.connect(serialize)
 	(%LoadButton as Button).pressed.connect(deserialize)
-	(%ResetButton as Button).pressed.connect(level_map_mesh._redraw.bind(true))
+	(%ResetButton as Button).pressed.connect(reset_view)
+	(%SeedSpinBox as SpinBox).value_changed.connect(reset_seed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -34,7 +35,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				and event.is_pressed()):
 			drill_screen((event as InputEventMouseButton).position)
 	elif event is InputEventMouseMotion:
-		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		var motion: InputEventMouseMotion = event as InputEventMouseMotion
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			level_map_mesh.pan(motion.relative)
+		elif Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			drill_screen((event as InputEventMouse).position)
 
 
@@ -53,6 +57,15 @@ func deserialize() -> void:
 		level_map_mesh._redraw(false)
 	else:
 		print("Nothing to load")
+
+
+func reset_seed(value: float) -> void:
+	level_map_mesh.level_map.seed = int(value)
+	level_map_mesh._redraw(true)
+
+
+func reset_view() -> void:
+	level_map_mesh.camera_position = Vector2.ZERO
 
 
 func drill_screen(screen_coords: Vector2) -> void:
