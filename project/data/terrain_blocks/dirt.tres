@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="TerrainBlockType" format=3 uid="uid://cjlcdgr006337"]
+
+[ext_resource type="Script" uid="uid://48md3mht1ty2" path="res://modules/level/terrain/terrain_block_type.gd" id="1_iv1qq"]
+[ext_resource type="Texture2D" uid="uid://db4mojhwhdlqk" path="res://assets/textures/terrain_blocks/dirt.png" id="2_w8p78"]
+
+[resource]
+script = ExtResource("1_iv1qq")
+name = "Dirt"
+texture = ExtResource("2_w8p78")
+metadata/_custom_type_script = "uid://48md3mht1ty2"
