@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1diop0irgli"
-path="res://.godot/imported/Stylized_HandpaintedStones_01_basecolor.jpg-1d38b48c470c8c42d07480672a599b1e.ctex"
+path="res://.godot/imported/andpaintedstones_01_basecolor.jpg-d3aec45289b3ca5b20255315f0c90979.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://modules/level/test/Stylized_HandpaintedStones_01_basecolor.jpg"
-dest_files=["res://.godot/imported/Stylized_HandpaintedStones_01_basecolor.jpg-1d38b48c470c8c42d07480672a599b1e.ctex"]
+source_file="res://modules/level/test/andpaintedstones_01_basecolor.jpg"
+dest_files=["res://.godot/imported/andpaintedstones_01_basecolor.jpg-d3aec45289b3ca5b20255315f0c90979.ctex"]
 
 [params]
 
